@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+        
+      <meta charset="UTF-8" />
+        
+      <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+        
+      <title>ShopEase – E-Commerce</title>
+        
+      <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet" />
+        
+      <style>
+             :root {
+               --primary: #1559ed;
+               --accent: #47dea0;
+               --bg: #f8fafd;
+               --border: #e3eaff;
+               --radius: 24px;
+               --shadow: 0 11px 40px rgba(56,110,255,0.13);
+             }
+             * {
+               box-sizing: border-box;
+             }
+             body {
+               font-family: 'Roboto', sans-serif;
+               background: var(--bg);
+               margin: 0;
+               color: #16304a;
+             }
+             header {
+               background: var(--primary);
+               color: #fff;
+               display: flex;
+               align-items: center;
+               padding: 0 20px 0 10px;
+               min-height: 71px;
+               box-shadow: 0 2px 25px rgba(15, 63, 190, 0.09);
+               z-index: 10;
+               position: relative;
+             }
+             .site-title {
+               font-size: 2.3rem;
+               font-weight: 700;
+               letter-spacing: 2px;
+               margin-left: 18px;
+               user-select:none;
+             }
+             .header-buttons {
+               display: flex;
+               align-items: center;
+               margin-left: auto;
+             }
+             .header-btn {
+               background: var(--accent);
+               color: #fff;
+               border: none;
+               font-size: 16px;
+               padding: 10px 22px;
+               border-radius: 26px;
+               cursor: pointer;
+               position: relative;
+               z-index: 11;
+               box-shadow: 0 2px 8px rgba(21, 89, 237, 0.09);
+               transition: background 0.16s;
+               margin-left: 15px;
+               user-select:none;
+             }
+             .header-btn:hover {
+               background: #30dca4;
+             }
+             .cart-btn {
+               font-size: 18px;
+               padding: 10px 20px;
+             }
+             .cart-btn .badge {
+               background: #ff3939;
+               color: #fff;
+               font-size: 13px;
+               font-weight: 700;
+               margin-left: 8px;
+               padding: 3px 11px;
+               border-radius: 14px;
+               vertical-align: middle;
+             }
+             /* Hamburger */
+             .hamburger {
+               width: 44px;
+               height: 44px;
+               background: transparent;
+               border: none;
+               display: flex;
+               flex-direction: column;
+               justify-content: center;
+               align-items: center;
+               cursor: pointer;
+               position: relative;
+               z-index: 12;
+             }
+             .bar {
+               width: 29px;
+               height: 3.7px;
+               border-radius: 2px;
+               margin: 3.8px 0;
+               background: #fff;
+               transition: 0.3s;
+             }
+             .hamburger.active .bar1 {
+               transform: rotate(45deg) translate(7px, 8px);
+             }
+             .hamburger.active .bar2 {
+               opacity: 0;
+             }
+             .hamburger.active .bar3 {
+               transform: rotate(-45deg) translate(8px, -7px);
+             }
+             /* Sidebar */
+             .sidebar-bg {
+               display: none;
+               position: fixed;
+               top: 0;
+               left: 0;
+               width: 100vw;
+               height: 100vh;
+               background: rgba(19, 31, 67, 0.49);
+               z-index: 110;
+             }
+             .sidebar {
+               position: fixed;
+               top: 0;
+               left: -285px;
+               width: 285px;
+               height: 100vh;
+               background: #fff;
+               z-index: 120;
+               border-radius: 0 var(--radius) var(--radius) 0;
+               padding: 48px 0 0 0;
+               box-shadow: var(--shadow);
+               transition: left 0.23s;
+               display: flex;
+               flex-direction: column;
+               overflow-y: auto;
+             }
+             .sidebar.active {
+               left: 0;
+             }
+             .close-sb {
+               font-size: 22px;
+               background: none;
+               border: none;
+               position: absolute;
+               top: 14px;
+               right: 22px;
+               color: var(--primary);
+               cursor: pointer;
+             }
+             .sidebar nav {
+               margin-top: 3px;
+               flex-shrink: 0;
+             }
+             .sidebar nav a {
+               display: block;
+               padding: 17px 34px;
+               color: #163254;
+               font-size: 1.21rem;
+               text-decoration: none;
+               border-radius: 9px;
+               margin-bottom: 8px;
+               transition: background 0.18s, color 0.19s;
+               font-weight: 500;
+             }
+             .sidebar nav a.active,
+             .sidebar nav a:hover {
+               background: var(--primary);
+               color: #fff;
+             }
+             .history-section {
+               margin-top: 38px;
+               padding: 0 34px 24px 34px;
+               border-top: 1.5px solid #e3eaff;
+               flex-grow: 1;
+               overflow-y: auto;
+             }
+             .history-title {
+               font-size: 1.08rem;
+               font-weight: 700;
+               color: var(--primary);
+               margin-bottom: 5px;
+             }
+             .recent-history {
+               background: #f3f7ff;
+               border-radius: 8px;
+               max-height: 160px;
+               overflow: auto;
+               padding: 8px 10px;
+               font-size: 0.98rem;
+               min-height: 26px;
+             }
+             .recent-history span {
+               font-size: 0.99rem;
+               display: block;
+               margin: 5px 0;
+               color: #143b7b;
+               text-overflow: ellipsis;
+               white-space: nowrap;
+               overflow: hidden;
+             }
+             /* Main */
+             .main-content {
+               padding: 54px 0 35px 0;
+               max-width: 1280px;
+               margin: 0 auto 0 auto;
+               min-height: 65vh;
+               -webkit-font-smoothing: antialiased;
+               -moz-osx-font-smoothing: grayscale;
+             }
+             .hidden {
+               display: none;
+             }
+             /* Home Hero */
+             .hero {
+               margin: 0 auto 55px auto;
+               border-radius: var(--radius);
+               background: linear-gradient(97deg, var(--primary) 58%, var(--accent) 100%);
+               box-shadow: var(--shadow);
+               display: flex;
+               align-items: center;
+               min-height: 390px;
+               padding: 0 0 0 4vw;
+               max-width: 1080px;
+               overflow: hidden;
+               position: relative;
+               color: #fff;
+               transition: background 0.2s;
+               user-select: none;
+             }
+             .hero-content {
+               z-index: 3;
+               max-width: 520px;
+             }
+             .hero h1 {
+               font-size: 2.7rem;
+               margin: 0 0 18px 0;
+               line-height: 1.22;
+               letter-spacing: 1.2px;
+               font-weight: 900;
+             }
+             .hero p {
+               font-size: 1.25rem;
+               margin-bottom: 38px;
+               margin-top: 0;
+               font-weight: 400;
+               line-height: 1.56;
+               color: #e6eefd;
+             }
+             .hero-btn {
+               background: #fff;
+               color: var(--primary);
+               font-size: 1.18rem;
+               font-weight: 700;
+               padding: 14px 48px;
+               border-radius: 28px;
+               border: none;
+               cursor: pointer;
+               box-shadow: 0 1px 13px rgba(0, 0, 0, 0.07);
+               transition: background 0.16s, color 0.15s;
+               user-select: none;
+             }
+             .hero-btn:hover {
+               background: var(--primary);
+               color: #fff;
+             }
+             .hero-illus {
+               flex: 1;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               min-width: 240px;
+               max-width: 360px;
+               z-index: 2;
+             }
+             .hero-illus img {
+               width: 100%;
+               max-width: 350px;
+               margin-right: 18px;
+               border-radius: 30px;
+               box-shadow: 0 12px 38px rgba(70, 110, 255, 0.18);
+               user-select: none;
+             }
+             .hero-ray {
+               position: absolute;
+               right: -110px;
+               bottom: -40px;
+               opacity: 0.2;
+               z-index: 1;
+               width: 380px;
+               height: 180px;
+               background: linear-gradient(90deg, rgba(255, 255, 255, 0.09) 60%, rgba(255, 255, 255, 0.04) 100%);
+               border-radius: 120px 40vw 42vw 120px;
+               filter: blur(7px);
+             }
+             /* Products */
+             .search-bar {
+               display: flex;
+               justify-content: center;
+               margin: 25px 0 40px 0;
+             }
+             .search-bar input {
+               width: 370px;
+               padding: 14px;
+               font-size: 1.07rem;
+               border-radius: 10px;
+               border: 2px solid var(--border);
+               background: #fbfdff;
+               color: #15327a;
+               transition: border 0.19s;
+               outline: none;
+             }
+             .search-bar input:focus {
+               border: 2px solid var(--primary);
+             }
+             .products {
+               display: grid;
+               grid-template-columns: repeat(auto-fit, minmax(246px, 1fr));
+               gap: 32px;
+               user-select:none;
+             }
+             .product-card {
+               background: #fff;
+               border-radius: var(--radius);
+               box-shadow: var(--shadow);
+               padding: 22px 15px 19px 15px;
+               display: flex;
+               flex-direction: column;
+               align-items: center;
+               transition: box-shadow 0.18s;
+               cursor: pointer;
+               border: 2.1px solid transparent;
+               user-select:none;
+             }
+             .product-card:hover {
+               box-shadow: 0 15px 38px rgba(60, 112, 255, 0.13);
+               border: 2.1px solid var(--primary);
+             }
+             .product-card img {
+               width: 142px;
+               height: 142px;
+               object-fit: cover;
+               border-radius: 12px;
+               border: 1.5px solid #e8ebfa;
+               user-select:none;
+             }
+             .product-card h2 {
+               font-size: 1.15rem;
+               margin: 17px 0 7px 0;
+               font-weight: 700;
+               text-align: center;
+             }
+             .product-card p {
+               color: #4a6072;
+               font-size: 0.97rem;
+               margin: 2px 0 13px 0;
+               min-height: 32px;
+               text-align: center;
+             }
+             .product-card span {
+               color: var(--primary);
+               font-weight: 700;
+               font-size: 1.04rem;
+               margin-bottom: 11px;
+               display: block;
+             }
+             .add-to-cart {
+               padding: 10px 23px;
+               background: var(--primary);
+               color: #fff;
+               border: none;
+               border-radius: 8px;
+               cursor: pointer;
+               transition: background 0.14s;
+               font-size: 1rem;
+               font-weight: 500;
+               margin-top: 7px;
+               user-select:none;
+             }
+             .add-to-cart:active {
+               transform: scale(0.95);
+               transition: transform 0.1s ease-out;
+             }
+             .add-to-cart:hover {
+               background: #1142a4;
+             }
+             /* Cart Fullscreen modal */
+             .cart-screen-bg {
+               display: none;
+               position: fixed;
+               top: 0;
+               left: 0;
+               right: 0;
+               bottom: 0;
+               z-index: 1011;
+               background: rgba(3, 11, 40, 0.54);
+             }
+             .cart-screen {
+               top: 0;
+               left: 0;
+               width: 100vw;
+               height: 100vh;
+               position: fixed;
+               background: #fff;
+               border-radius: 0;
+               min-width: 100vw;
+               min-height: 100vh;
+               box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+               z-index: 1022;
+               padding: 38px 15vw 22px 15vw;
+               display: flex;
+               flex-direction: column;
+               animation: popcart 0.22s;
+               overflow: hidden;
+               user-select:none;
+             }
+             @keyframes popcart {
+               from {
+                 scale: 0.97;
+                 opacity: 0;
+               }
+               to {
+                 scale: 1;
+                 opacity: 1;
+               }
+             }
+             .cart-screen h2 {
+               margin-top: 0;
+               margin-bottom: 18px;
+             }
+             .cart-items {
+               flex: 1;
+               overflow-y: auto;
+               margin-bottom: 18px;
+             }
+             .cart-item {
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               margin-bottom: 16px;
+               user-select:none;
+             }
+             .cart-item span {
+               font-weight: 500;
+             }
+             .cart-remove {
+               background: #ff3939;
+               color: #fff;
+               border: none;
+               border-radius: 7px;
+               padding: 5px 13px;
+               cursor: pointer;
+               user-select:none;
+             }
+             .cart-remove:hover {
+               background: #d93232;
+             }
+             .cart-total {
+               font-size: 1.17rem;
+               font-weight: bold;
+               margin: 6px 0 23px 0;
+             }
+             .order-done {
+               color: #1fc672;
+               text-align: center;
+               font-size: 21px;
+               margin: 26px 0;
+               animation: pop-in 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+             }
+             @keyframes pop-in {
+               from { transform: scale(0.5); opacity: 0; }
+               to { transform: scale(1); opacity: 1; }
+             }
+             .close-cart-btn {
+               background: var(--primary);
+               color: #fff;
+               border: none;
+               font-size: 1.15rem;
+               padding: 13px 38px;
+               border-radius: 14px;
+               margin-left: auto;
+               user-select:none;
+               transition: background 0.15s;
+             }
+             .close-cart-btn:hover {
+               background: #0a3bad;
+             }
+             /* Product Detail */
+             .detail-bg {
+               display: none;
+               position: fixed;
+               top: 0;
+               left: 0;
+               right: 0;
+               bottom: 0;
+               background: rgba(10, 24, 48, 0.32);
+               z-index: 19;
+               user-select:none;
+             }
+             .detail-modal {
+               background: #fff;
+               border-radius: 18px;
+               max-width: 99vw;
+               width: 435px;
+               margin: 90px auto 0;
+               padding: 28px 36px 36px 36px;
+               position: relative;
+               user-select:none;
+             }
+             .detail-modal img {
+               width: 211px;
+               border-radius: 13px;
+               display: block;
+               margin: 9px auto 19px auto;
+               box-shadow: 0 1px 13px #e7f5fc;
+             }
+             .detail-modal h3 {
+               margin: 9px 0 10px 0;
+               text-align: center;
+               font-weight: 700;
+             }
+             .detail-modal span {
+               display: block;
+               text-align: center;
+               color: var(--primary);
+               font-weight: 700;
+               font-size: 1.18rem;
+               margin-bottom: 7px;
+             }
+             .detail-modal p {
+               text-align: center;
+               color: #3d5275;
+               font-size: 1.02rem;
+               line-height: 1.34;
+             }
+             .close {
+               cursor: pointer;
+               background: transparent;
+               border: none;
+               position: absolute;
+               top: 14px;
+               right: 14px;
+               font-size: 23px;
+               color: var(--primary);
+               user-select:none;
+             }
+             .detail-modal .add-to-cart {
+               margin: 15px auto 0 auto;
+               display: block;
+               user-select:none;
+             }
+             /* About Section */
+             .about-section {
+               background: #fff;
+               border-radius: var(--radius);
+               box-shadow: var(--shadow);
+               max-width: 690px;
+               margin: 40px auto 8px auto;
+               padding: 40px 42px;
+               text-align: center;
+               font-size: 1rem;
+               color: #29426c;
+               user-select:none;
+             }
+             .about-section h2 {
+               font-size: 1.48rem;
+               margin-top: 0;
+               font-weight: 700;
+               letter-spacing: 0.03em;
+             }
+             .about-section p {
+               font-size: 1.13rem;
+               line-height: 1.76;
+               color: #29426c;
+             }
+             /* Login / Register */
+             .auth-container {
+               max-width: 390px;
+               margin: 45px auto 55px auto;
+               background: #fff;
+               border-radius: 18px;
+               box-shadow: var(--shadow);
+               padding: 38px 36px 40px 36px;
+               user-select:none;
+             }
+             .auth-container h2 {
+               margin: 0 0 27px 0;
+               font-size: 1.55rem;
+               font-weight: 700;
+               color: var(--primary);
+               user-select:none;
+             }
+             .auth-form {
+               display: flex;
+               flex-direction: column;
+             }
+             .auth-form label {
+               font-size: 1rem;
+               font-weight: 600;
+               margin-bottom: 7px;
+               color: #22375f;
+               user-select:none;
+             }
+             .auth-form input {
+               border-radius: 11px;
+               background: #f1f6ff;
+               border: 1.9px solid var(--border);
+               outline: none;
+               padding: 10px 14px;
+               font-size: 1.1rem;
+               margin-bottom: 23px;
+               transition: border-color 0.2s ease;
+               color: #1c2e59;
+               user-select:none;
+             }
+             .auth-form input:focus {
+               border-color: var(--primary);
+               background: #fafcff;
+             }
+             .auth-btn {
+               background: var(--primary);
+               border: none;
+               border-radius: 19px;
+               padding: 12px 0;
+               color: #fff;
+               font-size: 1.15rem;
+               font-weight: 700;
+               cursor: pointer;
+               transition: background 0.18s;
+               user-select:none;
+             }
+             .auth-btn:hover {
+               background: #0f3eae;
+             }
+             .auth-switch {
+               margin: 21px 0 0 0;
+               font-size: 1rem;
+               color: #3b4c7a;
+               text-align: center;
+               cursor: pointer;
+               user-select:none;
+             }
+             .auth-switch span {
+               text-decoration: underline;
+               font-weight: 700;
+               color: var(--primary);
+             }
+             /* Footer */
+             footer {
+               width: 100vw;
+               text-align: center;
+               padding: 28px 0 16px 0;
+               font-size: 1.04rem;
+               color: #838383;
+               background: transparent;
+               letter-spacing: 0.1px;
+               margin-top: 27px;
+               font-weight: 400;
+               user-select:none;
+             }
+             @media (max-width: 1300px) {
+               .cart-screen {
+                 padding: 36px 3vw 17px 3vw;
+               }
+               .auth-container {
+                 margin: 45px 19px 55px 19px;
+                 padding: 32px 33px 40px 33px;
+                 max-width: none;
+               }
+             }
+             @media (max-width: 800px) {
+               .main-content {
+                 padding: 13px 2vw 13px 2vw;
+               }
+               .products {
+                 grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+               }
+               .cart-screen {
+                 padding: 15px 0vw 10px 0vw;
+               }
+               .about-section {
+                 padding: 19px 1vw;
+               }
+             }
+             @media (max-width: 500px) {
+               .product-card img {
+                 width: 70px;
+                 height: 70px;
+               }
+               .detail-modal {
+                 width: 98vw;
+                 padding: 8px 7px;
+               }
+               .detail-modal img {
+                 width: 97px;
+               }
+               .about-section {
+                 padding: 7vw 1.7vw;
+               }
+               header {
+                 padding: 0 2vw;
+               }
+               .auth-container {
+                 margin: 30px 13px 50px 13px;
+                 padding: 27px 20px 28px 20px;
+               }
+             }
+           
+      </style>
+        
+      <style id="messages-style">
+             #message-box {
+               position: fixed;
+               top: 50%;
+               left: 50%;
+               transform: translate(-50%, -50%);
+               background-color: rgba(0, 0, 0, 0.8);
+               color: white;
+               padding: 15px 30px;
+               border-radius: 10px;
+               text-align: center;
+               z-index: 9999;
+               display: none;
+               font-size: 1.1rem;
+               box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+             }
+             .message-box.success {
+               background-color: #28a745;
+             }
+             .message-box.error {
+               background-color: #dc3545;
+             }
+             .message-box.warning {
+               background-color: #ffc107;
+               color: #333;
+             }
+           
+      </style>
+   </head>
+   <body>
+        
+      <div id="message-box"></div>
+        
+      <header>
+             <button class="hamburger" id="hamburger" aria-label="Open Menu" tabindex="0">
+               <span class="bar bar1"></span>
+               <span class="bar bar2"></span>
+               <span class="bar bar3"></span>
+             </button>
+             <span class="site-title">ShopEase</span>
+             
+         <div class="header-buttons">
+                  <button class="header-btn" id="header-login" onclick="navigate('login')" aria-label="Login or Register">
+                    Login / Register
+                  </button>
+                  <button class="header-btn" id="header-logout" onclick="logoutUser()" style="display: none;">
+                    Logout
+                  </button>
+                  <button class="header-btn cart-btn" id="header-cart" onclick="showCartScreen()" aria-label="Shopping Cart">
+                    🛒 Cart <span class="badge" id="cart-count">0</span>
+                  </button>
+                
+         </div>
+           
+      </header>
+        <!-- Hamburger Sidebar -->
+        
+      <div class="sidebar-bg" id="sidebar-bg" onclick="toggleMenu(false)"></div>
+        
+      <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
+             <button class="close-sb" onclick="toggleMenu(false)" aria-label="Close Menu">✕</button>
+             
+         <nav id="nav-links">
+                  <a href="#" id="nav-home" onclick="navigate('home')">Home</a>
+                  <a href="#" class="active" id="nav-products" onclick="navigate('products')">Products</a>
+                  <a href="#" id="nav-cart" onclick="navigate('cart')">Cart</a>
+                  <a href="#" id="nav-about" onclick="navigate('about')">About</a>
+                  <a href="#" id="nav-login" onclick="navigate('login')">Login / Register</a>
+                  <a href="#" id="nav-logout" onclick="logoutUser()" style="display: none;">Logout</a>
+                
+         </nav>
+             
+         <div class="history-section">
+                  
+            <div class="history-title">History</div>
+                  
+            <div class="recent-history" id="recent-history"></div>
+                
+         </div>
+           
+      </aside>
+        <!-- Main Content -->
+        
+      <div class="main-content" id="main">
+             <!-- Home Section -->
+             
+         <div id="section-home" class="hidden" aria-label="Home">
+                  
+            <div class="hero" role="banner">
+                       
+               <div class="hero-content">
+                            
+                  <h1>Everything you need,<br />in one place.</h1>
+                            
+                  <p>
+                                 ShopEase brings you the perfect blend of style, selection, and savings.
+                                 Find the latest electronics, cool gadgets, and everyday tech, all at your fingertips &mdash;
+                                 designed for a smooth and modern shopping experience.
+                               
+                  </p>
+                            <button class="hero-btn" onclick="navigate('products')" aria-label="Explore Our Products">Explore Our Products</button>
+                          
+               </div>
+                       
+               <div class="hero-illus" aria-hidden="true">
+                            <img
+                              src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=400&q=80"
+                              alt="Electronics and gadgets"
+                            />
+                          
+               </div>
+                       
+               <div class="hero-ray"></div>
+                     
+            </div>
+                
+         </div>
+             <!-- Product Section (default page) -->
+             
+         <div id="section-products" aria-label="Products">
+                  
+            <div class="search-bar">
+                       <input
+                         type="text"
+                         id="search"
+                         placeholder="Search for products..."
+                         onkeyup="renderProducts()"
+                         aria-label="Search products"
+                       />
+                     
+            </div>
+                  
+            <div class="products" id="products"></div>
+                
+         </div>
+             <!-- About Section -->
+             
+         <div id="section-about" class="about-section hidden" aria-label="About ShopEase">
+                  
+            <h2>About ShopEase</h2>
+                  
+            <p>
+                       ShopEase is your elegant online store for gadgets and daily tech. Discover, compare, and
+                       purchase with confidence on our stylish, user-focused platform!
+                     
+            </p>
+                
+         </div>
+             <!-- Login/Register Section -->
+             
+         <div id="section-login" class="auth-container hidden" aria-label="Login or Register">
+                  
+            <h2 id="auth-header">Login</h2>
+                  
+            <form id="auth-form" class="auth-form" onsubmit="return handleAuth(event)">
+                       <label for="email">Email</label>
+                       <input type="email" id="email" required autocomplete="username" placeholder="you@example.com" />
+                       <label for="password">Password</label>
+                       <input
+                         type="password"
+                         id="password"
+                         required
+                         autocomplete="current-password"
+                         placeholder="Your password"
+                         minlength="6"
+                       />
+                       <button type="submit" class="auth-btn" id="auth-submit-btn">Login</button>
+                     
+            </form>
+                  
+            <div class="auth-switch" onclick="toggleAuthMode()" tabindex="0" role="button" aria-label="Switch to Register">
+                       Don't have an account? <span id="switch-text">Register here</span>
+                     
+            </div>
+                
+         </div>
+           
+      </div>
+        <!-- Cart Fullscreen Overlay -->
+        
+      <div class="cart-screen-bg" id="cart-bg">
+             
+         <div class="cart-screen" id="cart-screen" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+                  <button class="close-cart-btn" onclick="hideCartScreen()" aria-label="Close Cart">⟵ Back</button>
+                  
+            <h2 id="cart-title">Shopping Cart</h2>
+                  
+            <div class="cart-items" id="cart-items"></div>
+                  
+            <div class="cart-total" id="cart-total"></div>
+                  <button onclick="processOrder()" class="add-to-cart" style="background: var(--accent)">
+                    Order Now
+                  </button>
+                  
+            <div class="order-done" id="order-done" style="display: none">Thank you! Order Placed ✔️</div>
+                
+         </div>
+           
+      </div>
+        <!-- Product Detail Modal -->
+        
+      <div class="detail-bg" id="detail-bg" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+             
+         <div class="detail-modal">
+                  <button class="close" onclick="closeDetail()" aria-label="Close Product Details">✕</button>
+                  <img src="" id="detail-img" alt="" />
+                  
+            <h3 id="detail-title"></h3>
+                  <span id="detail-price"></span>
+                  
+            <p id="detail-desc"></p>
+                  <button class="add-to-cart" onclick="addToCart(detailProduct)" aria-label="Add to Cart"></button>
+                
+         </div>
+           
+      </div>
+        
+      <footer>
+             &copy; 2025 ShopEase. All rights reserved.
+           
+      </footer>
+        <script>
+             // Helper function to display messages
+             function showMessage(message, type = 'success') {
+               const messageBox = document.getElementById('message-box');
+               messageBox.textContent = message;
+               messageBox.className = `message-box ${type}`;
+               messageBox.style.display = 'block';
+               setTimeout(() => {
+                 messageBox.style.display = 'none';
+               }, 3000);
+             }
+         
+             // --- Frontend-Backend Integration ---
+             const BASE_URL = 'http://localhost:3000/api';
+             let products = [];
+             let cart = [];
+             let detailProduct = null;
+             let history = JSON.parse(localStorage.getItem("history") || "[]");
+             let userToken = localStorage.getItem("userToken") || null;
+             let userEmail = localStorage.getItem("userEmail") || null;
+         
+             // Updates the UI to show the correct auth buttons
+             function updateAuthUI() {
+               const loginBtn = document.getElementById('header-login');
+               const logoutBtn = document.getElementById('header-logout');
+               const navLogin = document.getElementById('nav-login');
+               const navLogout = document.getElementById('nav-logout');
+               if (userToken) {
+                 loginBtn.style.display = 'none';
+                 logoutBtn.style.display = 'block';
+                 navLogin.style.display = 'none';
+                 navLogout.style.display = 'block';
+               } else {
+                 loginBtn.style.display = 'block';
+                 logoutBtn.style.display = 'none';
+                 navLogin.style.display = 'block';
+                 navLogout.style.display = 'none';
+               }
+             }
+         
+             // Log out the user
+             function logoutUser() {
+               userToken = null;
+               userEmail = null;
+               localStorage.removeItem('userToken');
+               localStorage.removeItem('userEmail');
+               showMessage('Logged out successfully.', 'success');
+               updateAuthUI();
+               navigate('login');
+             }
+         
+             // Re-render History in Hamburger
+             function renderHistory() {
+               const hisDiv = document.getElementById("recent-history");
+               if (history.length === 0) {
+                 hisDiv.innerHTML = "<span style='color:#bac4d4;'>No purchases yet.</span>";
+                 return;
+               }
+               hisDiv.innerHTML = "";
+               history
+                 .slice(-8)
+                 .reverse()
+                 .forEach((item) => {
+                   const prod = products.find((p) => p._id === item.id);
+                   if (prod) {
+                     hisDiv.innerHTML += `<span title="${prod.title}">${prod.title} (${item.qty})</span>`;
+                   }
+                 });
+             }
+         
+             function saveHistory(prod, qty) {
+               let idx = history.findIndex((i) => i.id === prod._id);
+               if (idx >= 0) {
+                 history[idx].qty += qty;
+               } else history.push({ id: prod._id, qty: qty });
+               localStorage.setItem("history", JSON.stringify(history.slice(-10))); // keep last 10
+               renderHistory();
+             }
+         
+             // Fetch and Render Products from Backend
+             async function fetchProductsAndRender() {
+               try {
+                 const response = await fetch(`${BASE_URL}/products`);
+                 if (!response.ok) {
+                   throw new Error(`HTTP error! status: ${response.status}`);
+                 }
+                 products = await response.json();
+                 renderProducts();
+               } catch (error) {
+                 const grid = document.getElementById("products");
+                 grid.innerHTML = `<p style="text-align:center; color:#e34a4a;">Failed to load products. Please ensure your backend server is running.</p>`;
+                 console.error("Error fetching products:", error);
+               }
+             }
+         
+             // Renders products based on the search query
+             function renderProducts() {
+               const q = document.getElementById("search").value.toLowerCase();
+               const grid = document.getElementById("products");
+               grid.innerHTML = "";
+               products
+                 .filter((p) => p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))
+                 .forEach((p) => {
+                   const card = document.createElement("div");
+                   card.className = "product-card";
+                   card.tabIndex = 0;
+                   card.setAttribute("role", "button");
+                   card.onclick = () => showDetail(p);
+                   card.innerHTML = `
+                     <img src="${p.img}" alt="${p.title}" loading="lazy" />
+                     <h2>${p.title}</h2>
+                     <p>${p.desc}</p>
+                     <span>₹${p.price}</span>
+                     <button class="add-to-cart" onclick="event.stopPropagation();addToCartFromList(event, '${p._id}')">Add to Cart</button>
+                   `;
+                   grid.appendChild(card);
+                 });
+             }
+         
+             function addToCartFromList(e, id) {
+               e.stopPropagation();
+               const p = products.find((p) => p._id === id);
+               if (p) {
+                 addToCart(p);
+               }
+             }
+         
+             function addToCart(product) {
+               const idx = cart.findIndex((i) => i._id === product._id);
+               if (idx >= 0) cart[idx].qty++;
+               else cart.push({ ...product, qty: 1 });
+               updateCartCount();
+             }
+         
+             function updateCartCount() {
+               let n = cart.reduce((sum, i) => sum + i.qty, 0);
+               document.getElementById("cart-count").textContent = n;
+             }
+         
+             // Cart Fullscreen
+             function showCartScreen() {
+               document.getElementById("cart-bg").style.display = "block";
+               renderCart();
+             }
+         
+             function hideCartScreen() {
+               document.getElementById("cart-bg").style.display = "none";
+               document.getElementById("order-done").style.display = "none";
+             }
+         
+             function renderCart() {
+               const itemsDiv = document.getElementById("cart-items");
+               itemsDiv.innerHTML = "";
+               if (cart.length === 0) {
+                 itemsDiv.innerHTML = "<em>Your cart is empty.</em>";
+                 document.getElementById("cart-total").textContent = "";
+                 return;
+               }
+               cart.forEach((item) => {
+                 const row = document.createElement("div");
+                 row.className = "cart-item";
+                 row.innerHTML = `
+                   <span>${item.title} x${item.qty}</span>
+                   <span>₹${item.price * item.qty}</span>
+                   <button class="cart-remove" onclick="removeCartItem('${item._id}')">🗑️</button>
+                 `;
+                 itemsDiv.appendChild(row);
+               });
+               const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+               document.getElementById("cart-total").textContent = "Total: ₹" + total;
+             }
+         
+             function removeCartItem(id) {
+               cart = cart.filter((item) => item._id != id);
+               updateCartCount();
+               renderCart();
+             }
+         
+             // Submits the order to the backend
+             async function processOrder() {
+               if (cart.length === 0) return;
+               if (!userToken) {
+                 showMessage("Please log in to place an order.", 'error');
+                 return;
+               }
+         
+               try {
+                 const response = await fetch(`${BASE_URL}/orders`, {
+                   method: 'POST',
+                   headers: {
+                     'Content-Type': 'application/json',
+                     'Authorization': `Bearer ${userToken}`
+                   },
+                   body: JSON.stringify({ cart: cart, userEmail: userEmail })
+                 });
+         
+                 if (!response.ok) {
+                   const errorData = await response.json();
+                   throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+                 }
+         
+                 showMessage("Order placed successfully! ✔️");
+                 cart.forEach((item) => saveHistory(item, item.qty));
+                 cart = [];
+                 updateCartCount();
+                 setTimeout(() => {
+                   hideCartScreen();
+                 }, 1700);
+               } catch (error) {
+                 console.error("Order processing failed:", error);
+                 showMessage(`Order failed: ${error.message}`, 'error');
+               }
+             }
+         
+             // Product Detail Modal with real product data
+             function showDetail(product) {
+               detailProduct = product;
+               document.getElementById("detail-bg").style.display = "block";
+               document.getElementById("detail-img").src = `https://placehold.co/211x211?text=${product.title.split(' ')[0]}`;
+               document.getElementById("detail-img").alt = product.title;
+               document.getElementById("detail-title").textContent = product.title;
+               document.getElementById("detail-price").textContent = "₹" + product.price;
+               document.getElementById("detail-desc").textContent = product.desc;
+               document.querySelector(".detail-modal .add-to-cart").textContent = "Add to Cart";
+             }
+         
+             function closeDetail() {
+               document.getElementById("detail-bg").style.display = "none";
+               detailProduct = null;
+             }
+         
+             // Login/Register toggle logic
+             let inRegisterMode = false;
+             const authHeader = document.getElementById("auth-header");
+             const authSubmitBtn = document.getElementById("auth-submit-btn");
+             const authSwitchText = document.getElementById("switch-text");
+             const emailInput = document.getElementById("email");
+             const passwordInput = document.getElementById("password");
+             const authForm = document.getElementById("auth-form");
+         
+             function toggleAuthMode() {
+               inRegisterMode = !inRegisterMode;
+               if (inRegisterMode) {
+                 authHeader.textContent = "Register";
+                 authSubmitBtn.textContent = "Register";
+                 authSwitchText.textContent = "Login instead";
+               } else {
+                 authHeader.textContent = "Login";
+                 authSubmitBtn.textContent = "Login";
+                 authSwitchText.textContent = "Register here";
+               }
+             }
+         
+             function validateEmail(email) {
+               return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+             }
+         
+             // Sends auth request to backend
+             async function handleAuth(e) {
+               e.preventDefault();
+               const email = emailInput.value.trim();
+               const password = passwordInput.value;
+               if (!validateEmail(email)) {
+                 showMessage("Please enter a valid email address.", 'error');
+                 return;
+               }
+               if (password.length < 6) {
+                 showMessage("Password must be at least 6 characters.", 'error');
+                 return;
+               }
+         
+               const endpoint = inRegisterMode ? "register" : "login";
+         
+               try {
+                 const response = await fetch(`${BASE_URL}/${endpoint}`, {
+                   method: "POST",
+                   headers: {
+                     "Content-Type": "application/json",
+                   },
+                   body: JSON.stringify({ email, password }),
+                 });
+         
+                 const data = await response.json();
+         
+                 if (response.ok) {
+                   if (data.token) {
+                     userToken = data.token;
+                     userEmail = email;
+                     localStorage.setItem("userToken", userToken);
+                     localStorage.setItem("userEmail", userEmail);
+                   }
+                   showMessage(data.message);
+                   updateAuthUI();
+                   navigate('products');
+                 } else {
+                   throw new Error(data.message || `HTTP error! status: ${response.status}`);
+                 }
+               } catch (error) {
+                 console.error("Authentication failed:", error);
+                 showMessage(error.message, 'error');
+               }
+             }
+         
+             // Hamburger/Sidebar
+             const hamburger = document.getElementById("hamburger");
+             const sidebar = document.getElementById("sidebar");
+             const sidebarBg = document.getElementById("sidebar-bg");
+             hamburger.addEventListener("click", () => toggleMenu());
+             hamburger.addEventListener("keypress", function (e) {
+               if (e.key === "Enter") {
+                 toggleMenu();
+               }
+             });
+             function toggleMenu(show) {
+               let isOpen = sidebar.classList.contains("active");
+               if (show === true) {
+                 sidebar.classList.add("active");
+                 sidebarBg.style.display = "block";
+                 hamburger.classList.add("active");
+                 return;
+               }
+               if (show === false) {
+                 sidebar.classList.remove("active");
+                 sidebarBg.style.display = "none";
+                 hamburger.classList.remove("active");
+                 return;
+               }
+               sidebar.classList.toggle("active");
+               sidebarBg.style.display = sidebar.classList.contains("active") ? "block" : "none";
+               hamburger.classList.toggle("active");
+             }
+             // SPA Navigation
+             function navigate(section) {
+               ["home", "products", "about", "login"].forEach((id) => {
+                 document.getElementById(`section-${id}`).classList.add("hidden");
+                 document.getElementById(`nav-${id}`).classList.remove("active");
+               });
+               if (section === "cart") {
+                 toggleMenu(false);
+                 showCartScreen();
+                 return;
+               }
+               document.getElementById(`section-${section}`).classList.remove("hidden");
+               document.getElementById(`nav-${section}`).classList.add("active");
+               toggleMenu(false);
+               if (section === "products") {
+                 fetchProductsAndRender();
+               }
+               window.scrollTo(0, 0);
+             }
+         
+             // Responsive: hide menu on >960px
+             window.addEventListener("resize", function () {
+               if (window.innerWidth > 960) {
+                 sidebar.classList.remove("active");
+                 sidebarBg.style.display = "none";
+                 hamburger.classList.remove("active");
+               }
+             });
+         
+             // Launch logic: open products first, update nav active, render
+             document.getElementById("section-home").classList.add("hidden");
+             document.getElementById("section-products").classList.remove("hidden");
+             document.getElementById("nav-home").classList.remove("active");
+             document.getElementById("nav-products").classList.add("active");
+             updateCartCount();
+             fetchProductsAndRender();
+             renderHistory();
+             updateAuthUI();
+           
+      </script>
+   </body>
+</html>
